@@ -23,6 +23,7 @@ jobs:
       - name: Decode base64-transported binary assets (PNG figures, screenshots, cover, demo video)
         run: |
           if [ -d _bin ]; then
+            if ls _bin/docs/parts/*.part* >/dev/null 2>&1; then cat $(ls _bin/docs/parts/*.part* | sort) > _bin/docs/pawhearth_demo_video.mp4.b64 && rm -rf _bin/docs/parts; fi
             cd _bin
             find . -type f -name '*.b64' | while read -r f; do
               out="../${f#./}"

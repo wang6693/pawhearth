@@ -1,0 +1,912 @@
+{
+  "product": "PawHearth",
+  "competition": "PetFinder.my - AI Fur Good",
+  "generated_by": "python -m ml.pipeline (also executed inside notebooks/petfinder_modeling_and_simulation.ipynb)",
+  "seed": 2026,
+  "data": {
+    "adoption_dir": "/workspace/petfinder-fur-good/data/adoption",
+    "pawpularity_dir": "/workspace/petfinder-fur-good/data/pawpularity",
+    "adoption_train_rows": 14993,
+    "adoption_train_cols": 24,
+    "adoption_train_md5": "e262a5ef3efe373951647884e2e038b6",
+    "unique_rescuers": 5595,
+    "adoption_speed_counts": {
+      "0": 410,
+      "1": 3090,
+      "2": 4037,
+      "3": 3259,
+      "4": 4197
+    },
+    "pawpularity_train_rows": 9912,
+    "pawpularity_train_cols": 14,
+    "pawpularity_train_md5": "a7812f42b71d57e77dfc6e05f5cdd865",
+    "label_definitions": {
+      "long_wait": "AdoptionSpeed == 4 (not adopted after 100 days)"
+    },
+    "long_wait_prevalence": 0.2799306342960048
+  },
+  "long_wait_model": {
+    "n_rows": 14993,
+    "n_features": 47,
+    "features": [
+      "Type",
+      "Age",
+      "Breed1",
+      "Breed2",
+      "Gender",
+      "Color1",
+      "Color2",
+      "Color3",
+      "MaturitySize",
+      "FurLength",
+      "Vaccinated",
+      "Dewormed",
+      "Sterilized",
+      "Health",
+      "Quantity",
+      "Fee",
+      "State",
+      "VideoAmt",
+      "PhotoAmt",
+      "Age_log",
+      "is_puppy_kitten",
+      "is_senior",
+      "Fee_log",
+      "is_free",
+      "has_breed2",
+      "n_colors",
+      "pure_breed",
+      "has_name",
+      "name_len",
+      "per_pet_photos",
+      "has_video",
+      "health_issue",
+      "fully_cared",
+      "unknown_care",
+      "listing_completeness",
+      "desc_missing",
+      "desc_len_chars",
+      "desc_log_len",
+      "desc_word_count",
+      "desc_avg_word_len",
+      "desc_pos_count",
+      "desc_neg_count",
+      "desc_urgent_count",
+      "desc_sentiment",
+      "desc_exclaim",
+      "desc_question",
+      "desc_digit_count"
+    ],
+    "prevalence": 0.2799306342960048,
+    "cv": "GroupKFold(5) by RescuerID",
+    "leakage_diagnostic": {
+      "naive_stratified_kfold_lgbm": {
+        "roc_auc": 0.774264948065817,
+        "pr_auc": 0.5751998794440294,
+        "brier": 0.16216988516628492,
+        "share_of_val_rows_with_rescuer_in_train": 0.72487253367311,
+        "best_iterations": [
+          525,
+          482,
+          591,
+          597,
+          816
+        ]
+      },
+      "grouped_kfold_rescuer_lgbm": {
+        "roc_auc": 0.7462457415241202,
+        "pr_auc": 0.5305764499078721,
+        "brier": 0.17005010186631955,
+        "share_of_val_rows_with_rescuer_in_train": 0.0,
+        "best_iterations": [
+          141,
+          321,
+          213,
+          189,
+          154
+        ]
+      },
+      "auc_inflation_from_naive_split": 0.028019206541696873
+    },
+    "logistic_regression_grouped": {
+      "roc_auc": {
+        "estimate": 0.7231514743103699,
+        "ci_low": 0.7094617075543721,
+        "ci_high": 0.7361618615147923,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "pr_auc": {
+        "estimate": 0.5010817994863035,
+        "ci_low": 0.4716495608624029,
+        "ci_high": 0.5280444374693621,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "brier": {
+        "estimate": 0.17570416668072222,
+        "ci_low": 0.16576786036667104,
+        "ci_high": 0.1858322092520498,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "ece_quantile10": {
+        "estimate": 0.012076683599189975,
+        "ci_low": 0.011511557267757107,
+        "ci_high": 0.028790948200023526,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      }
+    },
+    "lightgbm_grouped": {
+      "roc_auc": {
+        "estimate": 0.7462457415241202,
+        "ci_low": 0.7323464409043502,
+        "ci_high": 0.7600712586110419,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "pr_auc": {
+        "estimate": 0.5305764499078721,
+        "ci_low": 0.5012314032898381,
+        "ci_high": 0.559046350677939,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "brier": {
+        "estimate": 0.17005010186631955,
+        "ci_low": 0.16032000327760346,
+        "ci_high": 0.17919865762277143,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "ece_quantile10": {
+        "estimate": 0.0109701929631189,
+        "ci_low": 0.008527398561654178,
+        "ci_high": 0.02675499138430719,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      }
+    },
+    "calibration": {
+      "uncalibrated": {
+        "brier": 0.17005010186631955,
+        "ece_quantile10": 0.0109701929631189,
+        "ece_uniform10": 0.009758448379441072
+      },
+      "platt": {
+        "brier": 0.17050021776470145,
+        "ece_quantile10": 0.007290357124710574,
+        "ece_uniform10": 0.007873522647466491,
+        "roc_auc": 0.7439462020676212
+      },
+      "isotonic": {
+        "brier": 0.17092507735110407,
+        "ece_quantile10": 0.014757262952363978,
+        "ece_uniform10": 0.010377360313908573,
+        "roc_auc": 0.7413596229526851
+      },
+      "chosen_method": "platt",
+      "note": "calibrated OOF predictions are cross-fitted: each fold is calibrated by a calibrator fitted on the other folds"
+    },
+    "lightgbm_grouped_calibrated": {
+      "roc_auc": {
+        "estimate": 0.7439462020676212,
+        "ci_low": 0.7302478312229553,
+        "ci_high": 0.7577673666234759,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "pr_auc": {
+        "estimate": 0.5284527838350173,
+        "ci_low": 0.4991057765875623,
+        "ci_high": 0.55691537078345,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "brier": {
+        "estimate": 0.17050021776470145,
+        "ci_low": 0.16067155853339385,
+        "ci_high": 0.17975866710582905,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      },
+      "ece_quantile10": {
+        "estimate": 0.007290357124710574,
+        "ci_low": 0.008152935452730544,
+        "ci_high": 0.023745265508269157,
+        "n_boot": 1000,
+        "resample_unit": "RescuerID"
+      }
+    },
+    "subgroups": {
+      "Type": [
+        {
+          "group": "Dog",
+          "n": 8132,
+          "prevalence": 0.29685194294146583,
+          "mean_pred_calibrated": 0.30174716112053523,
+          "calibration_gap": 0.004895218179069405,
+          "roc_auc": 0.7521897013834131,
+          "brier_raw": 0.17324850938819406,
+          "brier_calibrated": 0.17378951894747788,
+          "ece_calibrated": 0.008330713155084019
+        },
+        {
+          "group": "Cat",
+          "n": 6861,
+          "prevalence": 0.25987465384054803,
+          "mean_pred_calibrated": 0.2544444490008694,
+          "calibration_gap": -0.005430204839678654,
+          "roc_auc": 0.7367966619225775,
+          "brier_raw": 0.16625918946756088,
+          "brier_calibrated": 0.16660157365767067,
+          "ece_calibrated": 0.011924105341633798
+        }
+      ],
+      "AgeBucket": [
+        {
+          "group": "<=4 mo",
+          "n": 9061,
+          "prevalence": 0.2005297428539896,
+          "mean_pred_calibrated": 0.2097942807282977,
+          "calibration_gap": 0.009264537874308088,
+          "roc_auc": 0.705087078688392,
+          "brier_raw": 0.1457185363533692,
+          "brier_calibrated": 0.1460903411175781,
+          "ece_calibrated": 0.017795583742711875
+        },
+        {
+          "group": "5-12 mo",
+          "n": 3150,
+          "prevalence": 0.4041269841269841,
+          "mean_pred_calibrated": 0.3936780748827106,
+          "calibration_gap": -0.010448909244273497,
+          "roc_auc": 0.6892657258808723,
+          "brier_raw": 0.2152579886804582,
+          "brier_calibrated": 0.2160744018848069,
+          "ece_calibrated": 0.02018365042108332
+        },
+        {
+          "group": "13-36 mo",
+          "n": 1824,
+          "prevalence": 0.4281798245614035,
+          "mean_pred_calibrated": 0.40974929114500347,
+          "calibration_gap": -0.018430533416400052,
+          "roc_auc": 0.7360084853231654,
+          "brier_raw": 0.20535560950325218,
+          "brier_calibrated": 0.20589056465231884,
+          "ece_calibrated": 0.030424061533397877
+        },
+        {
+          "group": "37+ mo",
+          "n": 958,
+          "prevalence": 0.34029227557411273,
+          "mean_pred_calibrated": 0.3247773050302999,
+          "calibration_gap": -0.015514970543812845,
+          "roc_auc": 0.7546546167585617,
+          "brier_raw": 0.18431547318003716,
+          "brier_calibrated": 0.18414032172945957,
+          "ece_calibrated": 0.03313055305368012
+        }
+      ],
+      "FeeTier": [
+        {
+          "group": "Free (0)",
+          "n": 12663,
+          "prevalence": 0.27450051330648345,
+          "mean_pred_calibrated": 0.27689287273315255,
+          "calibration_gap": 0.0023923594266690995,
+          "roc_auc": 0.7462774642910511,
+          "brier_raw": 0.16849357102077975,
+          "brier_calibrated": 0.16902858271184953,
+          "ece_calibrated": 0.0065015530508851765
+        },
+        {
+          "group": "51+",
+          "n": 1376,
+          "prevalence": 0.3234011627906977,
+          "mean_pred_calibrated": 0.2982131650579173,
+          "calibration_gap": -0.02518799773278041,
+          "roc_auc": 0.7670186702711834,
+          "brier_raw": 0.17613359601863368,
+          "brier_calibrated": 0.17622287359390645,
+          "ece_calibrated": 0.02685847364778844
+        },
+        {
+          "group": "1-50",
+          "n": 954,
+          "prevalence": 0.2893081761006289,
+          "mean_pred_calibrated": 0.2965571449555057,
+          "calibration_gap": 0.007248968854876803,
+          "roc_auc": 0.7103052456072848,
+          "brier_raw": 0.18193633052825478,
+          "brier_calibrated": 0.1817800293509463,
+          "ece_calibrated": 0.054771423934647595
+        }
+      ],
+      "State": [
+        {
+          "group": "Selangor",
+          "n": 8714,
+          "prevalence": 0.24695891668579298,
+          "mean_pred_calibrated": 0.26000451607370173,
+          "calibration_gap": 0.013045599387908752,
+          "roc_auc": 0.7431845046221968,
+          "brier_raw": 0.15936111619330257,
+          "brier_calibrated": 0.15975834339480235,
+          "ece_calibrated": 0.01341554924304428
+        },
+        {
+          "group": "Kuala Lumpur",
+          "n": 3845,
+          "prevalence": 0.31001300390117037,
+          "mean_pred_calibrated": 0.2982170041539793,
+          "calibration_gap": -0.011795999747191088,
+          "roc_auc": 0.7528799548187818,
+          "brier_raw": 0.17803752438466935,
+          "brier_calibrated": 0.17858027569467438,
+          "ece_calibrated": 0.019771938883242267
+        },
+        {
+          "group": "Pulau Pinang",
+          "n": 843,
+          "prevalence": 0.35587188612099646,
+          "mean_pred_calibrated": 0.3168695857772115,
+          "calibration_gap": -0.039002300343784935,
+          "roc_auc": 0.7352302025782689,
+          "brier_raw": 0.19321088478816786,
+          "brier_calibrated": 0.19257660493500878,
+          "ece_calibrated": 0.051060965025324596
+        },
+        {
+          "group": "Johor",
+          "n": 507,
+          "prevalence": 0.2603550295857988,
+          "mean_pred_calibrated": 0.3151845600570632,
+          "calibration_gap": 0.054829530471264376,
+          "roc_auc": 0.7031919191919191,
+          "brier_raw": 0.17936649961867634,
+          "brier_calibrated": 0.17965065022534527,
+          "ece_calibrated": 0.06711255188065107
+        },
+        {
+          "group": "Perak",
+          "n": 420,
+          "prevalence": 0.3357142857142857,
+          "mean_pred_calibrated": 0.3324113857252421,
+          "calibration_gap": -0.003302899989043595,
+          "roc_auc": 0.6421871425303134,
+          "brier_raw": 0.21295758435745454,
+          "brier_calibrated": 0.21434215874820267,
+          "ece_calibrated": 0.0655038070951704
+        },
+        {
+          "group": "Negeri Sembilan",
+          "n": 253,
+          "prevalence": 0.4268774703557312,
+          "mean_pred_calibrated": 0.3289764279599947,
+          "calibration_gap": -0.09790104239573649,
+          "roc_auc": 0.7572477650063857,
+          "brier_raw": 0.2065614664925904,
+          "brier_calibrated": 0.2081929690670602,
+          "ece_calibrated": 0.09790104239573655
+        },
+        {
+          "group": "Melaka",
+          "n": 137,
+          "prevalence": 0.583941605839416,
+          "mean_pred_calibrated": 0.44300704584472217,
+          "calibration_gap": -0.14093455999469384,
+          "roc_auc": 0.7416666666666667,
+          "brier_raw": 0.2183918776345579,
+          "brier_calibrated": 0.2206425012871191,
+          "ece_calibrated": 0.19973384042370354
+        },
+        {
+          "group": "Kedah",
+          "n": 110,
+          "prevalence": 0.32727272727272727,
+          "mean_pred_calibrated": 0.3041198522582339,
+          "calibration_gap": -0.023152875014493368,
+          "roc_auc": 0.81006006006006,
+          "brier_raw": 0.16305583479242172,
+          "brier_calibrated": 0.1636847652505124,
+          "ece_calibrated": 0.10486545573392786
+        },
+        {
+          "group": "Pahang",
+          "n": 85,
+          "prevalence": 0.27058823529411763,
+          "mean_pred_calibrated": 0.22159528432944853,
+          "calibration_gap": -0.0489929509646691,
+          "roc_auc": 0.732819074333801,
+          "brier_raw": 0.1653116445422503,
+          "brier_calibrated": 0.16617101158826364,
+          "ece_calibrated": 0.1153040014334549
+        },
+        {
+          "group": "Terengganu",
+          "n": 26,
+          "prevalence": 0.34615384615384615,
+          "mean_pred_calibrated": 0.32074045627071357,
+          "calibration_gap": -0.025413389883132576
+        },
+        {
+          "group": "Sabah",
+          "n": 22,
+          "prevalence": 0.36363636363636365,
+          "mean_pred_calibrated": 0.2782301825250045,
+          "calibration_gap": -0.08540618111135917
+        },
+        {
+          "group": "Kelantan",
+          "n": 15,
+          "prevalence": 0.4,
+          "mean_pred_calibrated": 0.3353650290194255,
+          "calibration_gap": -0.06463497098057452
+        },
+        {
+          "group": "Sarawak",
+          "n": 13,
+          "prevalence": 0.6923076923076923,
+          "mean_pred_calibrated": 0.3159464480566881,
+          "calibration_gap": -0.3763612442510042
+        },
+        {
+          "group": "Labuan",
+          "n": 3,
+          "prevalence": 0.3333333333333333,
+          "mean_pred_calibrated": 0.2950834718390492,
+          "calibration_gap": -0.03824986149428411
+        }
+      ]
+    },
+    "final_model": {
+      "n_trees": 262,
+      "params": {
+        "learning_rate": 0.03,
+        "min_child_samples": 40,
+        "num_leaves": 15,
+        "feature_fraction": 0.8,
+        "lambda_l2": 2.0
+      },
+      "top_features_by_gain": [
+        {
+          "feature": "Age",
+          "gain_share": 0.19139271785359405
+        },
+        {
+          "feature": "Breed1",
+          "gain_share": 0.15805213653601372
+        },
+        {
+          "feature": "per_pet_photos",
+          "gain_share": 0.12955369667697067
+        },
+        {
+          "feature": "desc_avg_word_len",
+          "gain_share": 0.05252935591630331
+        },
+        {
+          "feature": "Age_log",
+          "gain_share": 0.05123923040198294
+        },
+        {
+          "feature": "Sterilized",
+          "gain_share": 0.04858251764870591
+        },
+        {
+          "feature": "desc_len_chars",
+          "gain_share": 0.0368678446433225
+        },
+        {
+          "feature": "State",
+          "gain_share": 0.03210786367580164
+        },
+        {
+          "feature": "Breed2",
+          "gain_share": 0.030576073435161766
+        },
+        {
+          "feature": "Quantity",
+          "gain_share": 0.023153592911245514
+        },
+        {
+          "feature": "desc_word_count",
+          "gain_share": 0.022055612120848844
+        },
+        {
+          "feature": "Fee",
+          "gain_share": 0.022001863866897106
+        },
+        {
+          "feature": "FurLength",
+          "gain_share": 0.020528254227710298
+        },
+        {
+          "feature": "desc_sentiment",
+          "gain_share": 0.01893124662021162
+        },
+        {
+          "feature": "MaturitySize",
+          "gain_share": 0.0168851865367768
+        }
+      ]
+    }
+  },
+  "pawpularity_coach": {
+    "cv_5fold": {
+      "ridge": {
+        "rmse": 20.587032308336262,
+        "r2": 0.0003806194091732218
+      },
+      "lightgbm": {
+        "rmse": 20.610938780276957,
+        "r2": -0.0019423232665907175
+      },
+      "mean_baseline": {
+        "rmse": 20.592816179735607,
+        "r2": -0.00018114024917315064
+      }
+    },
+    "attribute_effects": [
+      {
+        "attribute": "Subject Focus",
+        "share_of_photos": 0.027643260694108152,
+        "ridge_marginal_lift": -1.1257868274327183,
+        "unadjusted_diff": -1.2374852886157797,
+        "mean_when_1": 36.83576642335766,
+        "mean_when_0": 38.07325171197344,
+        "coach_tip": "Subject-focus flag (weak association in this dataset)"
+      },
+      {
+        "attribute": "Eyes",
+        "share_of_photos": 0.7725988700564972,
+        "ridge_marginal_lift": -2.479049542959388,
+        "unadjusted_diff": -0.3284617718003702,
+        "mean_when_1": 37.96435100548446,
+        "mean_when_0": 38.29281277728483,
+        "coach_tip": "Eyes-visible flag (weak association in this dataset)"
+      },
+      {
+        "attribute": "Face",
+        "share_of_photos": 0.903954802259887,
+        "ridge_marginal_lift": 2.4490993747441663,
+        "unadjusted_diff": 0.5602941176470608,
+        "mean_when_1": 38.09285714285714,
+        "mean_when_0": 37.53256302521008,
+        "coach_tip": "Show the pet's face front-on"
+      },
+      {
+        "attribute": "Near",
+        "share_of_photos": 0.8615819209039548,
+        "ridge_marginal_lift": 0.46831190943383205,
+        "unadjusted_diff": 0.05969746212301885,
+        "mean_when_1": 38.047306791569085,
+        "mean_when_0": 37.987609329446066,
+        "coach_tip": "Move closer so the pet fills most of the frame"
+      },
+      {
+        "attribute": "Action",
+        "share_of_photos": 0.009987893462469734,
+        "ridge_marginal_lift": -0.3088539525597222,
+        "unadjusted_diff": -0.2843074585660972,
+        "mean_when_1": 37.75757575757576,
+        "mean_when_0": 38.041883216141855,
+        "coach_tip": "Action-shot flag (rare, weak association)"
+      },
+      {
+        "attribute": "Accessory",
+        "share_of_photos": 0.06779661016949153,
+        "ridge_marginal_lift": 1.2108686616144104,
+        "unadjusted_diff": 1.0883116883116912,
+        "mean_when_1": 39.05357142857143,
+        "mean_when_0": 37.96525974025974,
+        "coach_tip": "Add a simple accessory (toy, bandana)"
+      },
+      {
+        "attribute": "Group",
+        "share_of_photos": 0.12933817594834543,
+        "ridge_marginal_lift": 1.2198286804691458,
+        "unadjusted_diff": 1.0105337654989412,
+        "mean_when_1": 38.9188767550702,
+        "mean_when_0": 37.90834298957126,
+        "coach_tip": "More than one animal in the photo"
+      },
+      {
+        "attribute": "Collage",
+        "share_of_photos": 0.04963680387409201,
+        "ridge_marginal_lift": 0.39686362500797867,
+        "unadjusted_diff": 0.16423023147429205,
+        "mean_when_1": 38.19512195121951,
+        "mean_when_0": 38.03089171974522,
+        "coach_tip": "Use a single photo instead of a collage"
+      },
+      {
+        "attribute": "Human",
+        "share_of_photos": 0.16626311541565778,
+        "ridge_marginal_lift": 0.3635424093306797,
+        "unadjusted_diff": 0.22027403922969313,
+        "mean_when_1": 38.22269417475728,
+        "mean_when_0": 38.002420135527586,
+        "coach_tip": "A person appears in the photo"
+      },
+      {
+        "attribute": "Occlusion",
+        "share_of_photos": 0.1720137207425343,
+        "ridge_marginal_lift": -0.06623061498227391,
+        "unadjusted_diff": 0.107975417594659,
+        "mean_when_1": 38.12844574780058,
+        "mean_when_0": 38.020470330205924,
+        "coach_tip": "Keep the pet unobstructed (no cages, bars or objects in front)"
+      },
+      {
+        "attribute": "Info",
+        "share_of_photos": 0.06123890234059726,
+        "ridge_marginal_lift": -0.7154178699173807,
+        "unadjusted_diff": -0.4066129793285711,
+        "mean_when_1": 37.65733113673806,
+        "mean_when_0": 38.06394411606663,
+        "coach_tip": "Remove text or logos overlaid on the photo"
+      },
+      {
+        "attribute": "Blur",
+        "share_of_photos": 0.07041969330104923,
+        "ridge_marginal_lift": -3.7524862443139066,
+        "unadjusted_diff": -1.8945179970930042,
+        "mean_when_1": 36.277936962750715,
+        "mean_when_0": 38.17245495984372,
+        "coach_tip": "Use a sharp, well-lit photo; avoid blur"
+      }
+    ],
+    "example_coach_output": {
+      "input": {
+        "Subject Focus": 1,
+        "Eyes": 0,
+        "Face": 0,
+        "Near": 0,
+        "Action": 0,
+        "Accessory": 0,
+        "Group": 0,
+        "Collage": 0,
+        "Human": 0,
+        "Occlusion": 0,
+        "Info": 0,
+        "Blur": 1
+      },
+      "predicted_pawpularity": 32.4923693585196,
+      "tips": [
+        {
+          "attribute": "Blur",
+          "change": "1->0",
+          "expected_lift": 3.752486244313907,
+          "tip": "Use a sharp, well-lit photo; avoid blur"
+        },
+        {
+          "attribute": "Face",
+          "change": "0->1",
+          "expected_lift": 2.449099374744165,
+          "tip": "Show the pet's face front-on"
+        },
+        {
+          "attribute": "Group",
+          "change": "0->1",
+          "expected_lift": 1.219828680469142,
+          "tip": "More than one animal in the photo"
+        }
+      ]
+    },
+    "n_rows": 9912
+  },
+  "fraud_guard": {
+    "split": {
+      "rule": "train: day < 45; test: day >= 45 and the event's account/device group (connected component over shared devices) never appears in training",
+      "n_train_events": 113869,
+      "n_test_events": 30258,
+      "train_fraud_rate": 0.6056081988952217,
+      "test_fraud_rate": 0.7507766541080045,
+      "test_period_events_excluded_group_overlap": 103580
+    },
+    "models": {
+      "logistic": {
+        "roc_auc": 0.9970344213937704,
+        "pr_auc": 0.9991396767464646,
+        "bot_recall_at_fpr_below_1pct": 0.9803671259409253,
+        "operating_threshold": 0.5968298691509161,
+        "achieved_genuine_fpr": 0.009813022145604032,
+        "genuine_events_in_test": 7541,
+        "per_pattern_recall": {
+          "burst_scripting": {
+            "n": 9237,
+            "recall_at_threshold": 0.9937209050557541
+          },
+          "recycled_photos": {
+            "n": 505,
+            "recall_at_threshold": 0.5207920792079208
+          },
+          "regular_cadence": {
+            "n": 11079,
+            "recall_at_threshold": 0.9935012185215272
+          },
+          "multi_account_burst": {
+            "n": 1896,
+            "recall_at_threshold": 0.9609704641350211
+          }
+        }
+      },
+      "lightgbm_small": {
+        "roc_auc": 0.9995898315777494,
+        "pr_auc": 0.9998725394595817,
+        "bot_recall_at_fpr_below_1pct": 0.9967865475194788,
+        "operating_threshold": 0.2110388785741515,
+        "achieved_genuine_fpr": 0.009813022145604032,
+        "genuine_events_in_test": 7541,
+        "per_pattern_recall": {
+          "burst_scripting": {
+            "n": 9237,
+            "recall_at_threshold": 1.0
+          },
+          "recycled_photos": {
+            "n": 505,
+            "recall_at_threshold": 0.8554455445544554
+          },
+          "regular_cadence": {
+            "n": 11079,
+            "recall_at_threshold": 1.0
+          },
+          "multi_account_burst": {
+            "n": 1896,
+            "recall_at_threshold": 1.0
+          }
+        }
+      }
+    },
+    "simulation": {
+      "label": "SYNTHETIC behavioural data generated by ml/fraud_guard.py (seeded)",
+      "n_events": 247707,
+      "n_accounts": 4276,
+      "n_devices": 2972,
+      "events_by_pattern": {
+        "genuine": 85159,
+        "regular_cadence": 84551,
+        "burst_scripting": 68165,
+        "multi_account_burst": 5721,
+        "recycled_photos": 4111
+      },
+      "fraud_rate": 0.6562107651378443,
+      "days": 70,
+      "runtime_s": 31.3
+    }
+  },
+  "allocation_backtest": {
+    "pool_rm": 50000.0,
+    "top_fraction_funded": 0.2,
+    "rescuer_cap": 0.15,
+    "policies": {
+      "A_uniform_random": {
+        "share_of_pool_to_long_wait_pets": 0.27892630876958985,
+        "rm_to_long_wait_pets": 13946.315438479494,
+        "pets_funded": 2999.0,
+        "long_wait_rate_among_funded": 0.2789263087695899,
+        "rescuers_funded": 1725.8,
+        "max_rescuer_share": 0.030593531177059013,
+        "rescuer_gini_among_funded": 0.3842977883147802,
+        "rescuer_gini_all_rescuers": 0.8100615188679221,
+        "share_std_over_seeds": 0.007383743882661535,
+        "n_random_seeds": 20,
+        "lift_over_random": 1.0
+      },
+      "B_topk_risk_greedy": {
+        "share_of_pool_to_long_wait_pets": 0.567189063021007,
+        "rm_to_long_wait_pets": 28359.45315105035,
+        "pets_funded": 2999,
+        "long_wait_rate_among_funded": 0.567189063021007,
+        "rescuers_funded": 1817,
+        "max_rescuer_share": 0.028009336445481828,
+        "rescuer_gini_among_funded": 0.3589635363686644,
+        "rescuer_gini_all_rescuers": 0.7918206873247298,
+        "lift_over_random": 2.0334728033472804
+      },
+      "C_fair_capped_risk_weighted": {
+        "share_of_pool_to_long_wait_pets": 0.5805977317287723,
+        "rm_to_long_wait_pets": 29029.886586438613,
+        "pets_funded": 2999,
+        "long_wait_rate_among_funded": 0.567189063021007,
+        "rescuers_funded": 1817,
+        "max_rescuer_share": 0.026627785370228148,
+        "rescuer_gini_among_funded": 0.3912774925191743,
+        "rescuer_gini_all_rescuers": 0.8023147817528757,
+        "lift_over_random": 2.0815452450144507
+      }
+    }
+  },
+  "unit_economics": {
+    "basis": "per 1,000 monthly active users; ASSUMPTIONS only, no real conversion data",
+    "rm_per_usd_assumption": 4.5,
+    "scenarios": {
+      "Conservative": {
+        "assumptions": {
+          "checkin_participants_per_1000": 80,
+          "verified_checkins_per_participant": 8,
+          "sponsor_match_rm_per_verified_checkin": 0.2,
+          "premium_buyers_per_1000": 5,
+          "premium_price_rm": 5.0
+        },
+        "verified_checkins_per_1000_mau": 640,
+        "sponsor_match_rm": 128.0,
+        "premium_rm": 25.0,
+        "gross_funds_rm_per_1000_mau": 153.0,
+        "gross_funds_usd_per_1000_mau": 34.0,
+        "hosting_plus_inference_cost_usd": 0.0,
+        "net_margin_before_gateway_fees": 1.0,
+        "gateway_fees_rm_on_premium": 5.75,
+        "net_margin_after_gateway_fees": 0.9624183006535948
+      },
+      "Base": {
+        "assumptions": {
+          "checkin_participants_per_1000": 150,
+          "verified_checkins_per_participant": 12,
+          "sponsor_match_rm_per_verified_checkin": 0.5,
+          "premium_buyers_per_1000": 15,
+          "premium_price_rm": 8.0
+        },
+        "verified_checkins_per_1000_mau": 1800,
+        "sponsor_match_rm": 900.0,
+        "premium_rm": 120.0,
+        "gross_funds_rm_per_1000_mau": 1020.0,
+        "gross_funds_usd_per_1000_mau": 226.66666666666666,
+        "hosting_plus_inference_cost_usd": 0.0,
+        "net_margin_before_gateway_fees": 1.0,
+        "gateway_fees_rm_on_premium": 18.6,
+        "net_margin_after_gateway_fees": 0.9817647058823529
+      },
+      "Optimistic": {
+        "assumptions": {
+          "checkin_participants_per_1000": 250,
+          "verified_checkins_per_participant": 18,
+          "sponsor_match_rm_per_verified_checkin": 1.0,
+          "premium_buyers_per_1000": 30,
+          "premium_price_rm": 12.0
+        },
+        "verified_checkins_per_1000_mau": 4500,
+        "sponsor_match_rm": 4500.0,
+        "premium_rm": 360.0,
+        "gross_funds_rm_per_1000_mau": 4860.0,
+        "gross_funds_usd_per_1000_mau": 1080.0,
+        "hosting_plus_inference_cost_usd": 0.0,
+        "net_margin_before_gateway_fees": 1.0,
+        "gateway_fees_rm_on_premium": 40.8,
+        "net_margin_after_gateway_fees": 0.9916049382716049
+      }
+    }
+  },
+  "export_parity_tests": {
+    "n_long_wait_vectors": 500,
+    "long_wait_python_json_vs_lightgbm_raw_prob_max_abs_diff": 5.551115123125783e-17,
+    "long_wait_python_json_vs_lightgbm_raw_score_max_abs_diff": 6.661338147750939e-16,
+    "long_wait_js_vs_lightgbm_raw_prob_max_abs_diff": 1.1102230246251565e-16,
+    "long_wait_js_vs_lightgbm_calibrated_max_abs_diff": 1.1102230246251565e-16,
+    "long_wait_python_json_calibrated_vs_lightgbm_max_abs_diff": 5.551115123125783e-17,
+    "pawpularity_js_vs_python_max_abs_diff": 1.4210854715202004e-14,
+    "fraud_guard_js_vs_python_max_abs_diff": 7.91033905045424e-16,
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  "exported_model_sizes_bytes": {
+    "fraud_guard.json": 2370,
+    "fraud_guard_gbdt.json": 91734,
+    "long_wait_model.json": 261308,
+    "pawpularity_coach.json": 5541
+  },
+  "demo_catalog_count": 120,
+  "figures": {
+    "calibration_curve": "/workspace/petfinder-fur-good/docs/figures/calibration_curve.png",
+    "leakage_comparison": "/workspace/petfinder-fur-good/docs/figures/leakage_comparison.png",
+    "allocation_policy_backtest": "/workspace/petfinder-fur-good/docs/figures/allocation_policy_backtest.png",
+    "antifraud_roc_fpr": "/workspace/petfinder-fur-good/docs/figures/antifraud_roc_fpr.png",
+    "unit_economics_sensitivity": "/workspace/petfinder-fur-good/docs/figures/unit_economics_sensitivity.png",
+    "pawpularity_attribute_effects": "/workspace/petfinder-fur-good/docs/figures/pawpularity_attribute_effects.png"
+  },
+  "runtime_s": 94.2
+}

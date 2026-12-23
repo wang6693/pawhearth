@@ -1,0 +1,20 @@
+# Competition starter data is not redistributed in this repository (Rules section 4b).
+/data/
+# per-pet out-of-fold predictions carry starter-dataset PetIDs/RescuerIDs
+docs/oof_long_wait.csv
+# Python reference for the web parity test contains starter-dataset listing text
+tests/reference/python_reference.json
+# dependencies and build output
+node_modules/
+web/dist/
+dist/
+# caches / local env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+*.log
+
+# local video build intermediates (TTS segments, raw recordings)
+video_build/

@@ -1,0 +1,103 @@
+{
+ "format": "pawhearth-linear-v1",
+ "model_type": "logistic",
+ "target": "P(fraudulent check-in)",
+ "features": [
+  "log_gap_prev_min",
+  "gap_regular_score",
+  "hour_sin",
+  "hour_cos",
+  "is_night",
+  "checkins_last_1h",
+  "checkins_last_24h",
+  "dup_hash_min_dist",
+  "dup_hash_exact",
+  "device_accounts",
+  "account_age_days_log",
+  "photo_submit_delay_log",
+  "tasks_repeat_ratio",
+  "caption_len_log",
+  "session_burst_10min"
+ ],
+ "mean": [
+  4.679441971057138,
+  0.5460968916626029,
+  -0.05573077444340569,
+  -0.0975774473173258,
+  0.12851610183632067,
+  2.5982664289666197,
+  14.302435254546891,
+  19.746831885763466,
+  0.019390703352097586,
+  1.2747191948642738,
+  2.4956071890863676,
+  1.9610593241293612,
+  0.34169719324161446,
+  2.594956210908501,
+  2.276826880011241
+ ],
+ "scale": [
+  2.8982727429591018,
+  0.3901982605613701,
+  0.710204538509784,
+  0.6949692338766352,
+  0.3346635824303522,
+  5.169552032689273,
+  17.785765651398837,
+  10.73063325243111,
+  0.13789381413104987,
+  1.6146037044527077,
+  0.9176154799435332,
+  1.2289820468678312,
+  0.18570408348039488,
+  1.3176590102978674,
+  5.203250108142935
+ ],
+ "coef": [
+  1.5224221206748059,
+  0.11720155479253379,
+  -0.2658281833327669,
+  -0.2391719365658905,
+  1.1219371078136344,
+  10.510348030676788,
+  12.50580757855135,
+  -2.0653572058557423,
+  1.094695613389033,
+  3.965299270168943,
+  -1.5950618948337074,
+  -3.0361242077059822,
+  0.042255272002445624,
+  -0.875105650179298,
+  10.733445641046623
+ ],
+ "intercept": 18.526800763009366,
+ "link": "logit",
+ "flag_threshold": 0.5968298691509161,
+ "training_data": "SYNTHETIC behavioural simulation; thresholds must be re-validated on real check-in logs before production use",
+ "held_out_metrics": {
+  "roc_auc": 0.9970344213937704,
+  "pr_auc": 0.9991396767464646,
+  "bot_recall_at_fpr_below_1pct": 0.9803671259409253,
+  "operating_threshold": 0.5968298691509161,
+  "achieved_genuine_fpr": 0.009813022145604032,
+  "genuine_events_in_test": 7541,
+  "per_pattern_recall": {
+   "burst_scripting": {
+    "n": 9237,
+    "recall_at_threshold": 0.9937209050557541
+   },
+   "recycled_photos": {
+    "n": 505,
+    "recall_at_threshold": 0.5207920792079208
+   },
+   "regular_cadence": {
+    "n": 11079,
+    "recall_at_threshold": 0.9935012185215272
+   },
+   "multi_account_burst": {
+    "n": 1896,
+    "recall_at_threshold": 0.9609704641350211
+   }
+  }
+ }
+}

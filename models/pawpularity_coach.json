@@ -1,0 +1,193 @@
+{
+ "format": "pawhearth-linear-v1",
+ "model_type": "ridge",
+ "target": "Pawpularity",
+ "features": [
+  "Subject Focus",
+  "Eyes",
+  "Face",
+  "Near",
+  "Action",
+  "Accessory",
+  "Group",
+  "Collage",
+  "Human",
+  "Occlusion",
+  "Info",
+  "Blur"
+ ],
+ "mean": [
+  0.027643260694108152,
+  0.7725988700564972,
+  0.903954802259887,
+  0.8615819209039548,
+  0.009987893462469734,
+  0.06779661016949153,
+  0.12933817594834543,
+  0.04963680387409201,
+  0.16626311541565778,
+  0.1720137207425343,
+  0.06123890234059726,
+  0.07041969330104923
+ ],
+ "scale": [
+  0.16394850054912283,
+  0.4191537379577104,
+  0.294653216054357,
+  0.34533826094918324,
+  0.09943910421284016,
+  0.2513965588845988,
+  0.3355738550463971,
+  0.21719344275382013,
+  0.3723166553727317,
+  0.3773923695821681,
+  0.2397680111706231,
+  0.2558530048610635
+ ],
+ "coef": [
+  -0.18457106229554826,
+  -1.039102882513781,
+  0.7216350072050834,
+  0.16172602038567097,
+  -0.030712160375133808,
+  0.30440821479106245,
+  0.409342612801191,
+  0.08619617701924395,
+  0.13535289392814323,
+  -0.024994928727044594,
+  -0.17153431982601391,
+  -0.9600848813075199
+ ],
+ "intercept": 38.03904358353511,
+ "link": "identity",
+ "clip_output": [
+  1,
+  100
+ ],
+ "attribute_effects": [
+  {
+   "attribute": "Subject Focus",
+   "share_of_photos": 0.027643260694108152,
+   "ridge_marginal_lift": -1.1257868274327183,
+   "unadjusted_diff": -1.2374852886157797,
+   "mean_when_1": 36.83576642335766,
+   "mean_when_0": 38.07325171197344,
+   "coach_tip": "Subject-focus flag (weak association in this dataset)"
+  },
+  {
+   "attribute": "Eyes",
+   "share_of_photos": 0.7725988700564972,
+   "ridge_marginal_lift": -2.479049542959388,
+   "unadjusted_diff": -0.3284617718003702,
+   "mean_when_1": 37.96435100548446,
+   "mean_when_0": 38.29281277728483,
+   "coach_tip": "Eyes-visible flag (weak association in this dataset)"
+  },
+  {
+   "attribute": "Face",
+   "share_of_photos": 0.903954802259887,
+   "ridge_marginal_lift": 2.4490993747441663,
+   "unadjusted_diff": 0.5602941176470608,
+   "mean_when_1": 38.09285714285714,
+   "mean_when_0": 37.53256302521008,
+   "coach_tip": "Show the pet's face front-on"
+  },
+  {
+   "attribute": "Near",
+   "share_of_photos": 0.8615819209039548,
+   "ridge_marginal_lift": 0.46831190943383205,
+   "unadjusted_diff": 0.05969746212301885,
+   "mean_when_1": 38.047306791569085,
+   "mean_when_0": 37.987609329446066,
+   "coach_tip": "Move closer so the pet fills most of the frame"
+  },
+  {
+   "attribute": "Action",
+   "share_of_photos": 0.009987893462469734,
+   "ridge_marginal_lift": -0.3088539525597222,
+   "unadjusted_diff": -0.2843074585660972,
+   "mean_when_1": 37.75757575757576,
+   "mean_when_0": 38.041883216141855,
+   "coach_tip": "Action-shot flag (rare, weak association)"
+  },
+  {
+   "attribute": "Accessory",
+   "share_of_photos": 0.06779661016949153,
+   "ridge_marginal_lift": 1.2108686616144104,
+   "unadjusted_diff": 1.0883116883116912,
+   "mean_when_1": 39.05357142857143,
+   "mean_when_0": 37.96525974025974,
+   "coach_tip": "Add a simple accessory (toy, bandana)"
+  },
+  {
+   "attribute": "Group",
+   "share_of_photos": 0.12933817594834543,
+   "ridge_marginal_lift": 1.2198286804691458,
+   "unadjusted_diff": 1.0105337654989412,
+   "mean_when_1": 38.9188767550702,
+   "mean_when_0": 37.90834298957126,
+   "coach_tip": "More than one animal in the photo"
+  },
+  {
+   "attribute": "Collage",
+   "share_of_photos": 0.04963680387409201,
+   "ridge_marginal_lift": 0.39686362500797867,
+   "unadjusted_diff": 0.16423023147429205,
+   "mean_when_1": 38.19512195121951,
+   "mean_when_0": 38.03089171974522,
+   "coach_tip": "Use a single photo instead of a collage"
+  },
+  {
+   "attribute": "Human",
+   "share_of_photos": 0.16626311541565778,
+   "ridge_marginal_lift": 0.3635424093306797,
+   "unadjusted_diff": 0.22027403922969313,
+   "mean_when_1": 38.22269417475728,
+   "mean_when_0": 38.002420135527586,
+   "coach_tip": "A person appears in the photo"
+  },
+  {
+   "attribute": "Occlusion",
+   "share_of_photos": 0.1720137207425343,
+   "ridge_marginal_lift": -0.06623061498227391,
+   "unadjusted_diff": 0.107975417594659,
+   "mean_when_1": 38.12844574780058,
+   "mean_when_0": 38.020470330205924,
+   "coach_tip": "Keep the pet unobstructed (no cages, bars or objects in front)"
+  },
+  {
+   "attribute": "Info",
+   "share_of_photos": 0.06123890234059726,
+   "ridge_marginal_lift": -0.7154178699173807,
+   "unadjusted_diff": -0.4066129793285711,
+   "mean_when_1": 37.65733113673806,
+   "mean_when_0": 38.06394411606663,
+   "coach_tip": "Remove text or logos overlaid on the photo"
+  },
+  {
+   "attribute": "Blur",
+   "share_of_photos": 0.07041969330104923,
+   "ridge_marginal_lift": -3.7524862443139066,
+   "unadjusted_diff": -1.8945179970930042,
+   "mean_when_1": 36.277936962750715,
+   "mean_when_0": 38.17245495984372,
+   "coach_tip": "Use a sharp, well-lit photo; avoid blur"
+  }
+ ],
+ "evidence_note": "The 12 metadata flags explain almost none of the variance in Pawpularity (5-fold CV R^2 near 0). Tips are ranked associations, not proven causal effects; the web app should present them as gentle suggestions.",
+ "usage": "Coach compares predicted Pawpularity of the current photo attributes with the same attributes after applying a tip (e.g. Blur 1->0, Eyes 0->1) and reports the difference.",
+ "cv_metrics": {
+  "ridge": {
+   "rmse": 20.587032308336262,
+   "r2": 0.0003806194091732218
+  },
+  "lightgbm": {
+   "rmse": 20.610938780276957,
+   "r2": -0.0019423232665907175
+  },
+  "mean_baseline": {
+   "rmse": 20.592816179735607,
+   "r2": -0.00018114024917315064
+  }
+ }
+}
